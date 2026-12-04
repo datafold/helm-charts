@@ -46,6 +46,117 @@ entries:
   datafold:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-04T15:26:47.013185699Z"
+    dependencies:
+    - condition: redis.install
+      name: redis
+      repository: file://charts/redis
+      version: '*.*.*'
+    - condition: clickhouse.install
+      name: clickhouse
+      repository: file://charts/clickhouse
+      version: '*.*.*'
+    - condition: dfshell.install
+      name: dfshell
+      repository: file://charts/dfshell
+      version: '*.*.*'
+    - alias: worker-io
+      condition: worker-io.install
+      name: worker-temporal
+      repository: file://charts/worker-temporal
+      version: '*.*.*'
+    - alias: worker-compute
+      condition: worker-compute.install
+      name: worker-temporal
+      repository: file://charts/worker-temporal
+      version: '*.*.*'
+    - alias: worker-highmem
+      condition: worker-highmem.install
+      name: worker-temporal
+      repository: file://charts/worker-temporal
+      version: '*.*.*'
+    - alias: worker-storage
+      condition: worker-storage.install
+      name: worker-temporal
+      repository: file://charts/worker-temporal
+      version: '*.*.*'
+    - alias: worker-storage-high
+      condition: worker-storage-high.install
+      name: worker-temporal
+      repository: file://charts/worker-temporal
+      version: '*.*.*'
+    - alias: worker-monitors
+      condition: worker-monitors.install
+      name: worker-temporal
+      repository: file://charts/worker-temporal
+      version: '*.*.*'
+    - alias: worker-thunderbolt
+      condition: worker-thunderbolt.install
+      name: worker-temporal
+      repository: file://charts/worker-temporal
+      version: '*.*.*'
+    - condition: worker-repo-mirror.install
+      name: worker-repo-mirror
+      repository: file://charts/worker-repo-mirror
+      version: '*.*.*'
+    - condition: operator.install
+      name: operator
+      repository: file://charts/operator
+      version: '*.*.*'
+    - condition: server.install
+      name: server
+      repository: file://charts/server
+      version: '*.*.*'
+    - alias: dma
+      condition: dma.install
+      name: dma
+      repository: file://charts/dma
+      version: 0.1.0
+    - alias: dma2
+      condition: dma2.install
+      name: dma
+      repository: file://charts/dma
+      version: 0.1.0
+    - alias: dma3
+      condition: dma3.install
+      name: dma
+      repository: file://charts/dma
+      version: 0.1.0
+    - alias: dmatemplate
+      condition: dmatemplate.install
+      name: dma
+      repository: file://charts/dma
+      version: 0.1.0
+    - condition: nginx.install
+      name: nginx
+      repository: file://charts/nginx
+      version: 0.1.0
+    - condition: memgraph.install
+      name: memgraph
+      repository: file://charts/memgraph
+      version: '*.*.*'
+    - condition: global.datadog.install
+      name: datadog
+      repository: file://charts/datadog
+      version: '*.*.*'
+    - condition: prometheus.install
+      name: prometheus
+      repository: file://charts/prometheus
+      version: '*.*.*'
+    description: Helm chart package to deploy Datafold on kubernetes.
+    digest: f0f13aa9bc6e49f909a5abcf81339467a8ac51637e236e35bb607e531e3cc158
+    icon: https://www.datafold.com/logo.png
+    maintainers:
+    - email: support@datafold.com
+      name: datafold
+      url: https://datafold.com
+    name: datafold
+    type: application
+    urls:
+    - https://github.com/datafold/helm-charts/releases/download/datafold-1.9.2/datafold-1.9.2.tgz
+    version: 1.9.2
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-11-25T10:49:35.866911608Z"
     dependencies:
     - condition: redis.install
@@ -36074,6 +36185,21 @@ entries:
   datafold-crds:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-04T15:26:47.212424604Z"
+    description: Helm chart package to deploy Datafold CRDs on kubernetes.
+    digest: 55215ff3a1e0569c9e5e9076aa403fdb5654dfa80560da7f4b1cefd1be54be8a
+    icon: https://www.datafold.com/logo.png
+    maintainers:
+    - email: support@datafold.com
+      name: datafold
+      url: https://datafold.com
+    name: datafold-crds
+    type: application
+    urls:
+    - https://github.com/datafold/helm-charts/releases/download/datafold-crds-1.9.2/datafold-crds-1.9.2.tgz
+    version: 1.9.2
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-11-25T10:49:36.04913499Z"
     description: Helm chart package to deploy Datafold CRDs on kubernetes.
     digest: d608b4bdc3ff286f1258ef3306f07b0f5c48661bb1120c7cd38f51737b0564f8
@@ -36404,6 +36530,20 @@ entries:
     version: 0.1.0
   datafold-ephemeral:
   - apiVersion: v2
+    created: "2026-12-04T15:26:47.542652045Z"
+    description: Helm chart for Datafold ephemeral PR environment
+    digest: 79509b37df3a56c9844f8ca38f218c8dfbffdd0fa0f3619b385928da7bb0e0cb
+    icon: https://www.datafold.com/logo.png
+    maintainers:
+    - email: support@datafold.com
+      name: datafold
+      url: https://datafold.com
+    name: datafold-ephemeral
+    type: application
+    urls:
+    - https://github.com/datafold/helm-charts/releases/download/datafold-ephemeral-1.9.2/datafold-ephemeral-1.9.2.tgz
+    version: 1.9.2
+  - apiVersion: v2
     created: "2026-11-25T10:49:36.267761323Z"
     description: Helm chart for Datafold ephemeral PR environment
     digest: 7c8c0d2fdaf03896f8236748b7a875a9bdc39a6f44f0c19c04becc14bdcd81a9
@@ -36684,6 +36824,27 @@ entries:
     - https://github.com/datafold/helm-charts/releases/download/datafold-ephemeral-0.1.1/datafold-ephemeral-0.1.1.tgz
     version: 0.1.1
   datafold-manager:
+  - apiVersion: v2
+    appVersion: 1.9.2
+    created: "2026-12-04T15:26:47.724006058Z"
+    description: Helm chart for Datafold Operator
+    digest: be9280e73898cb9e3d7c0d811eb1ec33d635f1ba59565d824c1bdeecf411570b
+    home: https://datafold.com
+    icon: https://www.datafold.com/logo.png
+    keywords:
+    - datafold
+    - operator
+    - kubernetes
+    - data-quality
+    maintainers:
+    - email: support@datafold.com
+      name: datafold
+      url: https://datafold.com
+    name: datafold-manager
+    type: application
+    urls:
+    - https://github.com/datafold/helm-charts/releases/download/datafold-manager-1.9.2/datafold-manager-1.9.2.tgz
+    version: 1.9.2
   - apiVersion: v2
     appVersion: 1.9.1
     created: "2026-11-25T10:49:36.446288018Z"
@@ -39744,4 +39905,4 @@ entries:
     urls:
     - https://github.com/datafold/helm-charts/releases/download/gcp-bootstrap-0.1.0/gcp-bootstrap-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-25T10:49:36.447980361Z"
+generated: "2026-12-04T15:26:47.725270115Z"
